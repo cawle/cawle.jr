@@ -231,7 +231,7 @@ export const ProjectsSection = () => {
                 className="font-mono text-[11.5px] uppercase tracking-[0.12em] mb-4"
                 style={{ color: "var(--text-secondary)" }}
               >
-                Data Science & NLP
+                AI, Data Science & NLP
               </p>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {secondaryFeatured.map((project) => (
@@ -504,12 +504,72 @@ export const ProjectsSection = () => {
                         {selectedProject.title}
                       </DialogPrimitive.Title>
 
+                      {(selectedProject.role || selectedProject.status) && (
+                        <div
+                          className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px]"
+                          style={{ color: "var(--text-secondary)" }}
+                        >
+                          {selectedProject.role && (
+                            <span>
+                              <strong
+                                className="font-semibold"
+                                style={{ color: "var(--text-primary)" }}
+                              >
+                                Role:
+                              </strong>{" "}
+                              {selectedProject.role}
+                            </span>
+                          )}
+                          {selectedProject.status && (
+                            <span>
+                              <strong
+                                className="font-semibold"
+                                style={{ color: "var(--text-primary)" }}
+                              >
+                                Status:
+                              </strong>{" "}
+                              {selectedProject.status}
+                            </span>
+                          )}
+                        </div>
+                      )}
+
                       <DialogPrimitive.Description
                         className="mt-4 text-[14.5px] leading-[1.72]"
                         style={{ color: "var(--text-secondary)" }}
                       >
                         {selectedProject.description}
                       </DialogPrimitive.Description>
+
+                      {selectedProject.details && selectedProject.details.length > 0 && (
+                        <div
+                          className="mt-5 pt-5 border-t"
+                          style={{ borderColor: "var(--border-subtle)" }}
+                        >
+                          <p
+                            className="font-mono text-[11px] uppercase tracking-[0.12em] mb-2.5"
+                            style={{ color: "var(--text-secondary)" }}
+                          >
+                            Key Features & Responsibilities
+                          </p>
+                          <ul className="space-y-2">
+                            {selectedProject.details.map((item) => (
+                              <li
+                                key={item}
+                                className="flex items-start gap-2.5 text-[13.5px] leading-[1.6]"
+                                style={{ color: "var(--text-secondary)" }}
+                              >
+                                <span
+                                  className="w-1.5 h-1.5 rounded-full mt-2 shrink-0"
+                                  style={{ backgroundColor: "var(--accent-primary)" }}
+                                  aria-hidden="true"
+                                />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
 
                       <div
                         className="mt-6 pt-5 border-t"

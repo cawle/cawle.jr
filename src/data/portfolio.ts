@@ -29,6 +29,7 @@ import jusmovImg from "@/assets/projects/jusmov.png";
 import nlpTextImg from "@/assets/projects/nlp-text.jpg";
 import digitalMarketingImg from "@/assets/projects/digital-marketing.jpg";
 import dataMiningImg from "@/assets/projects/data-mining.avif";
+import bartawaayahaImg from "@/assets/projects/bartawaayaha.jpg";
 
 export const profile = {
   brand: "Cawle.jr",
@@ -203,11 +204,49 @@ export interface ProjectItem {
   demo?: string | null;
   featured: boolean;
   highlightNote?: string;
+  projectType?: string;
+  role?: string;
+  status?: string;
+  details?: string[];
 }
 
 export const projectCategories: ProjectCategory[] = ["All", "Web", "AI", "Data", "Mobile"];
 
 export const projects: ProjectItem[] = [
+  {
+    id: "bartawaayaha",
+    title: "BartaWaayaha – Digital Knowledge & Magazine Platform",
+    description:
+      "Designed, developed, and deployed BartaWaayaha, a digital knowledge and magazine platform dedicated to sharing educational resources, research, informative articles, and practical knowledge for the Somali community. The platform covers eight key areas: education and science, Islamic studies, livestock, agriculture, health and nutrition, business, child development, and Somali history and heritage.",
+    category: "Web",
+    tags: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "Cloudflare R2",
+      "Git",
+      "GitHub",
+    ],
+    image: bartawaayahaImg,
+    github: null,
+    demo: "https://bartawaayaha.online/",
+    featured: true,
+    highlightNote: "Full-Stack Web Development",
+    projectType: "Full-Stack Web Development",
+    role: "Founder & Full-Stack Developer",
+    status: "Live and deployed",
+    details: [
+      "Designed and developed a modern, responsive user interface for desktop and mobile devices.",
+      "Built an article publishing platform with category-based content organization.",
+      "Implemented an administrative dashboard for managing and publishing articles.",
+      "Integrated database and media storage for content and image management.",
+      "Developed dedicated About, Contact, Categories, and Privacy Policy pages.",
+      "Deployed the platform using Cloudflare infrastructure and connected its custom domain.",
+      "Focused on accessibility, usability, performance, and content organization.",
+    ],
+  },
   {
     id: "ncbbs",
     title: "Nationwide Centralised Blood Bank System",
